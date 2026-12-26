@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07110b">
+  <title>VOIDRYN HOSTING</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">V</span><span>VOIDRYN <b>HOSTING</b><small>PUBLIC CLOUD CONTROL PANEL</small></span></a>
+      <div class="top-actions"><span id="connection" class="status"><i></i> Connecting</span><button id="logoutBtn" class="btn ghost hidden">Log out</button></div>
+    </header>
+
+    <main>
+      <section id="authView" class="auth-layout">
+        <div class="hero">
+          <div class="eyebrow"><span class="pulse"></span> YOUR PROJECTS. ONE CONTROL PANEL.</div>
+          <h1>Deploy your ideas.<br><em>Own your cloud.</em></h1>
+          <p>Manage website and application projects from one clean dashboard. Start with GitHub Pages and add isolated runtimes as your platform grows.</p>
+          <div class="hero-tags"><span>GITHUB DEPLOYMENTS</span><span>PROJECT CONTROL</span><span>MULTI-USER</span></div>
+        </div>
+        <div class="panel auth-panel">
+          <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="signup">Create account</button></div>
+          <form id="authForm">
+            <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+            <button class="btn primary full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+          </form>
+          <p class="muted small" id="authMessage">Create an account to manage your projects.</p>
+          <p class="fineprint">By continuing, you agree to use the platform responsibly. Never upload secrets into public repositories.</p>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <div class="welcome">
+          <div><div class="eyebrow">CONTROL CENTER / <span id="userEmail">ACCOUNT</span></div><h1>Your projects<span class="green">.</span></h1><p class="muted">Create a project record and connect its deployment workflow.</p></div>
+          <button id="newProjectBtn" class="btn primary">＋ New project</button>
+        </div>
+        <div class="stats">
+          <div class="stat panel"><span>PROJECTS</span><strong id="projectCount">0</strong><small>In your account</small></div>
+          <div class="stat panel"><span>WEBSITES</span><strong id="websiteCount">0</strong><small>Static site projects</small></div>
+          <div class="stat panel"><span>APP / BOT RECORDS</span><strong id="runtimeCount">0</strong><small>Runtime provider required</small></div>
+        </div>
+        <div class="section-head"><div><h2>Project workspace</h2><p class="muted">Only you can view and manage your project records.</p></div><button id="refreshBtn" class="btn ghost">↻ Refresh</button></div>
+        <div id="projectList" class="project-grid"></div>
+        <div id="emptyState" class="empty panel"><div class="empty-icon">⌘</div><h3>No projects yet</h3><p>Create your first website, Python, Node.js or bot project.</p><button class="btn primary" id="emptyCreate">Create project</button></div>
+        <div class="notice"><b>Runtime note</b><span>Website deployment can use GitHub Pages. Python, Node.js and bot records need a separately configured runtime provider; they are not running just because they appear here.</span></div>
+      </section>
+    </main>
+    <footer><span>© 2026 VOIDRYN HOSTING</span><span>BUILT FOR RESPONSIBLE DEPLOYMENTS</span></footer>
+  </div>
+
+  <dialog id="projectDialog" class="dialog">
+    <form id="projectForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NEW DEPLOYMENT</div><h2>Create project</h2></div><button type="button" id="closeDialog" class="close">×</button></div>
+      <label>Project name<input id="projectName" maxlength="60" placeholder="My awesome site" required></label>
+      <label>Project type<select id="projectType"><option value="website">Static website (GitHub Pages)</option><option value="python">Python app (runtime required)</option><option value="node">Node.js app (runtime required)</option><option value="telegram">Telegram bot (runtime required)</option><option value="discord">Discord bot (runtime required)</option></select></label>
+      <label>GitHub repository URL <span class="optional">optional</span><input id="repoUrl" type="url" placeholder="https://github.com/username/repository"></label>
+      <label>Live URL <span class="optional">optional</span><input id="liveUrl" type="url" placeholder="https://username.github.io/repository/"></label>
+      <p class="muted small">For a website, add the GitHub Pages workflow from this project’s examples folder to your repository.</p>
+      <div class="dialog-actions"><button type="button" id="cancelDialog" class="btn ghost">Cancel</button><button id="saveProject" class="btn primary" type="submit">Create project</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
